@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <!-- SEO Meta Tags -->
+  <title>نظام تسجيل الطلاب ودورة سكراتش للأطفال | مدرسة النور</title>
+  <meta name="description" content="منظومة تسجيل الطلاب التفاعلية ودورة سكراتش للأطفال من 7 إلى 14 سنة بمدرسة النور. واجهة Apple Vibrancy عصرية بأزرار تفاعلية وشاشة تمرير سلسة.">
+  <meta name="keywords" content="تسجيل طلاب, دورة سكراتش, مدرسة النور, برمجة الأطفال, Scratch Kids">
+  <meta name="theme-color" content="#FF5E2B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تسجيل الطلاب - دورة سكراتش بمدرسة النور">
+  <meta property="og:description" content="تسجيل تفاعلي وإدارة أفواج دورة سكراتش للأطفال بمدرسة النور.">
+  <meta property="og:image" content="images/hero-modern.jpg">
+
+  <!-- Google Fonts: Cairo, Tajawal & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Apple Vibrancy & Modern SaaS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Apple Announcement Bar with Interactive Button -->
+  <aside class="announcement-bar" aria-label="شريط الإعلانات">
+    <div class="container announcement-content">
+      <span class="announcement-badge">تنبيه هام</span>
+      <span>التسجيلات مفتوحة للموسم الجديد • أفواج مصغرة (8 أطفال كحد أقصى) لضمان جودة التدريب</span>
+      <button type="button" class="announcement-btn" id="barOpenRegBtn">
+        <span>احجز مقعد طفلك الآن عبر النافذة المنبثقة &larr;</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 2. Header / Navigation with Interactive Buttons (No Links) -->
+  <header class="site-header" id="navbar">
+    <div class="container header-container">
+      
+      <!-- Brand Button -->
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="الرئيسية - مدرسة النور">
+        <div class="brand-icon-box">
+          <span>⚡</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مدرسة النور</span>
+          <span class="brand-tagline">منظومة تسجيل الطلاب وسكراتش</span>
+        </div>
+      </button>
+
+      <!-- Navigation Action Buttons (No Links) -->
+      <nav class="nav-buttons-group" aria-label="أزرار التنقل">
+        <button type="button" class="nav-btn active" id="btnNavHero">الرئيسية</button>
+        <button type="button" class="nav-btn" id="btnNavStudents">
+          <span>قائمة الطلاب المسجلين</span>
+          <span class="nav-pill-live" id="navStudentsCountPill">0</span>
+        </button>
+        <button type="button" class="nav-btn" id="btnNavFeatures">المميزات</button>
+        <button type="button" class="nav-btn" id="btnNavPlayground">المختبر البرمجي</button>
+        <button type="button" class="nav-btn" id="btnNavCurriculum">المستويات</button>
+        <button type="button" class="nav-btn" id="btnNavFaq">الأسئلة الشائعة</button>
+      </nav>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button type="button" class="header-phone-btn" id="headerCallBtn" title="اتصال مباشر بمدرسة النور">
+          <span>📞</span>
+          <span style="direction: ltr;">0699 70 22 42</span>
+        </button>
+        
+        <button type="button" class="btn-open-reg-lightbox" id="headerOpenRegModalBtn">
+          <span>+ تسجيل طالب جديد</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer (Buttons, No Links) -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-list">
+        <button type="button" class="mobile-nav-btn" id="mNavStudentsBtn">👥 سجل وقائمة الطلاب المسجلين</button>
+        <button type="button" class="mobile-nav-btn" id="mNavAddStudentBtn">+ تسجيل طالب جديد (Lightbox)</button>
+        <button type="button" class="mobile-nav-btn" id="mNavFeaturesBtn">✨ المميزات البيداغوجية</button>
+        <button type="button" class="mobile-nav-btn" id="mNavPlaygroundBtn">🧩 المختبر البرمجي التفاعلي</button>
+        <button type="button" class="mobile-nav-btn" id="mNavCurriculumBtn">📊 المستويات حسب السن</button>
+        <button type="button" class="mobile-nav-btn" id="mNavFaqBtn">❓ الأسئلة الشائعة</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn-hub-submit" id="mDirectCallBtn" style="background: #0B0F19;">
+          📞 اتصل الآن: 0699 70 22 42
+        </button>
+        <button type="button" class="btn-hub-submit" id="mDirectWhatsappBtn">
+          💬 محادثة واتساب الإدارة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Hero Section with Apple Vibrancy Material Registration Hub -->
+    <section class="hero-section" id="heroSection">
+      <div class="container hero-grid">
+        
+        <!-- Left Hero Copy -->
+        <div class="hero-copy">
+          
+          <div class="hero-pill-badge">
+            <span>✨</span>
+            <span>منصة تسجيل الطلاب الرسمية • مدرسة النور</span>
+          </div>
+
+          <h1 class="hero-title">
+            تسجيل الطلاب في <span class="highlight-text">دورة سكراتش التفاعلية</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            سجل طفلك (من 7 إلى 14 سنة) بسهولة عبر استمارة الحجز التفاعلية بنظام <strong>Apple Vibrancy</strong>. تحويل وقت الشاشات إلى متعة برمجية وتفكير منطقي مع نخبة من أفضل المدربين.
+          </p>
+
+          <!-- Interactive Action Buttons -->
+          <div class="hero-actions-row">
+            <button type="button" class="btn-hero-primary" id="heroOpenRegModalBtn">
+              <span>+ تسجيل طالب جديد (نافذة منبثقة)</span>
+              <span>🚀</span>
+            </button>
+
+            <button type="button" class="btn-hero-vibrancy" id="heroViewStudentsBtn">
+              <span>استعراض شريط الطلاب المسجلين</span>
+              <span>👥</span>
+            </button>
+          </div>
+
+          <!-- Key Perk Badges -->
+          <div class="hero-perks-row">
+            <div class="perk-chip">
+              <div class="perk-icon">💻</div>
+              <div class="perk-info">
+                <strong>100% تطبيقي</strong>
+                <span>جهاز لكل طفل</span>
+              </div>
+            </div>
+
+            <div class="perk-chip">
+              <div class="perk-icon">👥</div>
+              <div class="perk-info">
+                <strong>أفواج مصغّرة</strong>
+                <span>8 أطفال كحد أقصى</span>
+              </div>
+            </div>
+
+            <div class="perk-chip">
+              <div class="perk-icon">📜</div>
+              <div class="perk-info">
+                <strong>شهادة معتمدة</strong>
+                <span>معرض ختامي للمشاريع</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero: Quick Registration Hub (Visual Effect Material) -->
+        <div class="hero-hub-col">
+          <div class="hero-vibrancy-card">
+            
+            <div class="hub-card-header">
+              <div class="hub-badge-live">
+                <span class="pulse-dot"></span>
+                <span>تسجيل مباشر في الفوج</span>
+              </div>
+              <h2 class="hub-title">حجز مقعد فوري للتلميذ</h2>
+              <p class="hub-subtitle">أدخل المعلومات الأساسية لحجز المقعد مباشرة وإضافته لسجل الطلاب</p>
+            </div>
+
+            <!-- Hub Fast Form -->
+            <form id="heroQuickRegForm" class="hub-form">
+              
+              <div class="form-group-field">
+                <label for="hubStudentName" class="field-label">اسم ولقب التلميذ *</label>
+                <div class="field-input-box">
+                  <span class="field-icon">🧒</span>
+                  <input type="text" id="hubStudentName" class="vibrancy-input" placeholder="مثال: يونس بلحاج" required>
+                </div>
+              </div>
+
+              <div class="form-group-field">
+                <label class="field-label">الجنس *</label>
+                <div class="button-toggle-group" id="hubGenderToggleGroup">
+                  <button type="button" class="toggle-choice-btn active" data-gender="boy">ولد 👦</button>
+                  <button type="button" class="toggle-choice-btn" data-gender="girl">بنت 👧</button>
+                </div>
+              </div>
+
+              <div class="form-group-field">
+                <label for="hubStudentAge" class="field-label">عمر الطفل والفوج *</label>
+                <div class="field-input-box">
+                  <span class="field-icon">🎂</span>
+                  <select id="hubStudentAge" class="vibrancy-select" required>
+                    <option value="" disabled selected>اختر عمر الطفل</option>
+                    <option value="7">7 سنوات (فوج المبرمج الصغير)</option>
+                    <option value="8">8 سنوات (فوج المبرمج الصغير)</option>
+                    <option value="9">9 سنوات (فوج المستكشف المغامر)</option>
+                    <option value="10">10 سنوات (فوج المستكشف المغامر)</option>
+                    <option value="11">11 سنة (فوج المهندس المبتكر)</option>
+                    <option value="12">12 سنة (فوج المهندس المبتكر)</option>
+                    <option value="13">13 سنة (فوج النخبة المتقدمة)</option>
+                    <option value="14">14 سنة (فوج النخبة المتقدمة)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group-field">
+                <label for="hubParentPhone" class="field-label">رقم هاتف الولي (واتساب) *</label>
+                <div class="field-input-box">
+                  <span class="field-icon">📱</span>
+                  <input type="tel" id="hubParentPhone" class="vibrancy-input" placeholder="06XXXXXXXX أو 07XXXXXXXX" required>
+                </div>
+              </div>
+
+              <div class="form-group-field">
+                <label for="hubSessionTime" class="field-label">الفترة والتوقيت المفضل</label>
+                <div class="field-input-box">
+                  <span class="field-icon">🕒</span>
+                  <select id="hubSessionTime" class="vibrancy-select">
+                    <option value="عطلة الجمعة (صباحاً)">عطلة الجمعة (صباحاً)</option>
+                    <option value="عطلة الجمعة (مساءً)">عطلة الجمعة (مساءً)</option>
+                    <option value="عطلة السبت (صباحاً)">عطلة السبت (صباحاً)</option>
+                    <option value="عطلة السبت (مساءً)">عطلة السبت (مساءً)</option>
+                    <option value="أيام وسط الأسبوع (مسائي)">أيام وسط الأسبوع (مسائي)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-hub-submit" id="hubSubmitBtn">
+                <span>تأكيد التسجيل وإضافة التلميذ</span>
+                <span>💬</span>
+              </button>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Key Metrics Stripe Band -->
+    <section class="metrics-band">
+      <div class="container">
+        <div class="metrics-grid">
+          
+          <div class="metric-item">
+            <span class="metric-number" id="statsTotalStudentsCount">+500</span>
+            <span class="metric-title">طالب مسجل ومتخرج</span>
+            <span class="metric-desc">تطبيق عملي كامل مع مدربين متخصصين</span>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-number">100%</span>
+            <span class="metric-title">تطبيق عملي فردي</span>
+            <span class="metric-desc">حاسوب مخصص لكل طفل طيلة مدة الحصة</span>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-number">8</span>
+            <span class="metric-title">أطفال كحد أقصى في الفوج</span>
+            <span class="metric-desc">متابعة فردية دقيقة تضمن استيعاب كل طالب</span>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-number">4.9 / 5</span>
+            <span class="metric-title">تقييم أولياء الأمور</span>
+            <span class="metric-desc">ثقة مستمرة في جودة التعليم بمدرسة النور</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEDICATED SECTION: REGISTERED STUDENTS SCROLL VIEW (Vibrancy & Material) -->
+    <section class="students-scroll-section" id="studentsSection">
+      <div class="container">
+        
+        <!-- Section Header Bar with Counter -->
+        <div class="section-top-bar">
+          <div>
+            <span class="section-tag-pill">شريط التمرير التفاعلي (Scroll View)</span>
+            <h2 class="section-main-heading">لوحة وسجل الطلاب المسجلين</h2>
+            <p class="section-subtext">
+              استعرض قائمة الطلاب المسجلين في دورة سكراتش، مع إمكانية التمرير الأفقي والفلترة بحسب الفوج والسن، وعرض بطاقة معلومات التلميذ الكاملة.
+            </p>
+          </div>
+
+          <!-- Total Counter & Open Lightbox Button -->
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="perk-chip" style="padding: 8px 16px;">
+              <span style="font-size: 1.2rem;">👥</span>
+              <div class="perk-info">
+                <strong id="activeStudentsBadge">12 تلميذ</strong>
+                <span>مسجلين حالياً</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-add-student-toolbar" id="openRegFromSectionBtn">
+              <span>+ تسجيل تلميذ جديد</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar (Filters & Horizontal Scroll Navigation Buttons) -->
+        <div class="students-toolbar">
+          
+          <!-- Category Filter Buttons -->
+          <div class="filters-btn-stack" id="studentsFilterGroup">
+            <button type="button" class="filter-badge-btn active" data-filter="all">جميع الطلاب (الكل)</button>
+            <button type="button" class="filter-badge-btn" data-filter="junior">المبرمج الصغير (7 - 8)</button>
+            <button type="button" class="filter-badge-btn" data-filter="explorer">المستكشف المغامر (9 - 10)</button>
+            <button type="button" class="filter-badge-btn" data-filter="innovator">المهندس المبتكر (11 - 12)</button>
+            <button type="button" class="filter-badge-btn" data-filter="elite">النخبة المتقدمة (13 - 14)</button>
+          </div>
+
+          <!-- Scroll View Control Buttons (Arrow Left & Right) -->
+          <div class="toolbar-actions-right">
+            <div class="scroll-nav-controls">
+              <button type="button" class="btn-scroll-arrow" id="scrollStudentsRight" title="تمرير لليمين" aria-label="تمرير لليمين">
+                <span>❯</span>
+              </button>
+              <button type="button" class="btn-scroll-arrow" id="scrollStudentsLeft" title="تمرير لليسار" aria-label="تمرير لليسار">
+                <span>❮</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- THE SCROLL VIEW CONTAINER (Visual Effect Material Cards) -->
+        <div class="students-scroll-view-wrapper">
+          <div class="students-scroll-track" id="studentsScrollTrack">
+            <!-- Dynamic student cards rendered by script.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Bento Grid Features Section -->
+    <section class="bento-section" id="featuresSection">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-pill">المنهجية التعليمية</span>
+          <h2 class="section-title">لماذا دورة سكراتش بمدرسة النور؟</h2>
+          <p class="section-description">
+            نركز على التطبيق العملي الممتع الذي ينمي التفكير الهندسي والتحليلي لدى الطفل.
+          </p>
+        </div>
+
+        <div class="bento-container-grid">
+          
+          <div class="bento-card col-span-2">
+            <div class="bento-icon-wrapper bento-icon-orange">
+              <span>🧠</span>
+            </div>
+            <span class="bento-tag">التأسيس الذهني المنهجي</span>
+            <h3 class="bento-heading">بناء التفكير المنطقي والتحليلي المتسلسل</h3>
+            <p class="bento-text">
+              يتعلم الطفل كيفية تفكيك المشكلات الكبيرة إلى خطوات صغيرة مرتبة منطقياً: "إذا لامس البطل العقبة.. اخفض النقاط بمقدار 1 وإلا أكمل السير". هذا الأسلوب ينعكس فورياً على تفوقه في الرياضيات، العلوم، وتنظيم واجباته اليومية.
+            </p>
+            <ul class="bento-checklist">
+              <li><span class="check">✓</span> إتقان الشروط المنطقية (If / Else) والعمليات الحسابية بأسلوب ملموس</li>
+              <li><span class="check">✓</span> حل المسائل خطوة بخطوة والتغلب على التشتت الذهني</li>
+              <li><span class="check">✓</span> ربط السبب بالنتيجة وتوقع سلوك الأنظمة بدقة</li>
+            </ul>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-icon-wrapper bento-icon-blue">
+              <span>🛠️</span>
+            </div>
+            <span class="bento-tag">الصمود والمثابرة</span>
+            <h3 class="bento-heading">اكتشاف وحل الأخطاء (Debugging)</h3>
+            <p class="bento-text">
+              حين يتعطل الكود أو تفشل اللعبة، يتعلم الطفل ألا يستسلم أو يحبط، بل يختبر الاحتمالات ويصلح الخطأ بنفسه. نعلمهم أن الخطأ خطوة طبيعية نحو النجاح.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-icon-wrapper bento-icon-green">
+              <span>🎮</span>
+            </div>
+            <span class="bento-tag">استثمار إيجابي</span>
+            <h3 class="bento-heading">صناعة الألعاب والقصص التفاعلية</h3>
+            <p class="bento-text">
+              تصميم الشخصيات، وضع قوانين اللعبة، وبرمجة الجاذبية والسرعة. يرى الطفل فكرته تتحول إلى لعبة حقيقية يشاركها مع عائلته وزملائه باعتزاز.
+            </p>
+          </div>
+
+          <div class="bento-card col-span-2">
+            <div class="bento-icon-wrapper bento-icon-indigo">
+              <span>💡</span>
+            </div>
+            <span class="bento-tag">التحول السلوكي</span>
+            <h3 class="bento-heading">تحويل الشاشة من مصدر إدمان سلبي إلى أداة إنتاج وابتكار</h3>
+            <p class="bento-text">
+              بدلاً من إهدار ساعات طويلة أمام مقاطع الفيديو السريعة والألعاب العقيمة، يجلس الطفل أمام الكمبيوتر كمبدع ومبرمج، يرسم خلفياته ويخطط للأحداث ويقضي وقتاً ذا قيمة عالية ينعكس إيجابياً على تركيزه وثقته بنفسه.
+            </p>
+            <ul class="bento-checklist">
+              <li><span class="check">✓</span> الانتقال من الاستهلاك السلبي إلى الإبداع المنتج</li>
+              <li><span class="check">✓</span> اكتساب الثقة في استخدام التكنولوجيا كأداة بناء</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. Interactive Scratch Code Playground (Mac OS Window) -->
+    <section class="playground-section" id="playgroundSection">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-pill">تجربة حية تفاعلية</span>
+          <h2 class="section-title">جرّب برمجة كائن سكراتش بأزرار تفاعلية!</h2>
+          <p class="section-description">
+            انقر على الأزرار البرمجية واضغط تشغيل الكود لترى استجابة الكائن الفورية مع مؤثرات صوتية.
+          </p>
+        </div>
+
+        <div class="mac-frame-container">
+          
+          <div class="mac-title-bar">
+            <div class="mac-traffic-lights">
+              <span class="traffic-light light-red"></span>
+              <span class="traffic-light light-yellow"></span>
+              <span class="traffic-light light-green"></span>
+            </div>
+            <div class="mac-window-title">Al-Nour Scratch Playground • محاكي سكراتش الحي</div>
+            <div class="mac-window-tag">جاهز للتنفيذ</div>
+          </div>
+
+          <div class="playground-inner-grid">
+            
+            <div class="code-blocks-card">
+              <div class="card-title-mini">
+                <span>🧩</span>
+                <span>أزرار الأوامر البرمجية:</span>
+              </div>
+
+              <div class="blocks-selection-stack" id="codeBlocksGroup">
+                <button type="button" class="code-block-item active" data-action="jump">
+                  <span class="block-pill-indicator pill-orange"></span>
+                  <span>🚀 اقفز في الهواء (Jump High)</span>
+                </button>
+
+                <button type="button" class="code-block-item" data-action="spin">
+                  <span class="block-pill-indicator pill-purple"></span>
+                  <span>💃 دوران ممتع حول المحور (Spin 360°)</span>
+                </button>
+
+                <button type="button" class="code-block-item" data-action="meow">
+                  <span class="block-pill-indicator pill-cyan"></span>
+                  <span>🔊 شغّل صوت مواء القط (Meow Sound)</span>
+                </button>
+
+                <button type="button" class="code-block-item" data-action="glow">
+                  <span class="block-pill-indicator pill-amber"></span>
+                  <span>✨ تأثير التوهج اللوني (Neon Glow)</span>
+                </button>
+
+                <button type="button" class="code-block-item" data-action="win">
+                  <span class="block-pill-indicator pill-emerald"></span>
+                  <span>🎉 احتفال الفوز بالنجوم (Victory Confetti)</span>
+                </button>
+              </div>
+
+              <div class="playground-btns-row">
+                <button type="button" class="btn-run-sim" id="runSimulationBtn">
+                  <span>▶ تشغيل الكود البرمجي</span>
+                </button>
+                <button type="button" class="btn-reset-sim" id="resetSimulationBtn">
+                  <span>🔄 إعادة</span>
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Stage Screen -->
+            <div class="canvas-stage-wrapper">
+              <div class="stage-top-bar">
+                <div class="stage-flag-controls">
+                  <span title="تشغيل">🚩</span>
+                  <span title="إيقاف">🛑</span>
+                </div>
+                <div class="stage-score-badge">
+                  <span>النقاط المكتسبة:</span>
+                  <strong id="simScoreCounter">0</strong>
+                </div>
+              </div>
+
+              <div class="stage-arena">
+                <div class="sprite-speech-bubble" id="simSpeechBubble">
+                  مرحباً بك! انقر على "تشغيل الكود" لتنفيذ الأمر 🐱
+                </div>
+                
+                <div class="scratch-sprite-box" id="scratchCatSprite">
+                  <span>🐱</span>
+                </div>
+              </div>
+
+              <div class="stage-footer-note">
+                💡 هذه المحاكاة توضح سهولة ربط الأفكار والمنطق عبر المكعبات البرمجية دون تعقيد!
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. Age & Curriculum Calculator (Slider) -->
+    <section class="curriculum-section" id="curriculumSection">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-pill">خطة مخصصة لكل سن</span>
+          <h2 class="section-title">ما الذي سيتعلمه طفلك حسب مرحلته العمرية؟</h2>
+          <p class="section-description">
+            حرّك المؤشر لاختيار عمر طفلك (من 7 إلى 14 سنة) لتستكشف الفوج والمهارات المناسبة له.
+          </p>
+        </div>
+
+        <div class="calculator-card">
+          <div class="slider-container">
+            <div class="slider-val-box">
+              <span>عمر طفلك المختار:</span>
+              <span class="age-num" id="activeAgeDisplay">9 سنوات</span>
+            </div>
+            
+            <input type="range" min="7" max="14" value="9" id="ageCalculatorSlider" class="clean-slider" aria-label="اختر عمر الطفل">
+            
+            <div class="slider-labels-row">
+              <span>7 سنوات</span>
+              <span>8</span>
+              <span>9</span>
+              <span>10</span>
+              <span>11</span>
+              <span>12</span>
+              <span>13</span>
+              <span>14 سنة</span>
+            </div>
+          </div>
+
+          <div class="curriculum-result-grid" id="curriculumResultBox">
+            <div>
+              <span class="result-badge" id="calcLevelBadge">الفوج: المستكشف المغامر (8 - 10 سنوات)</span>
+              <h3 class="result-title" id="calcLevelTitle">صناعة الألعاب التفاعلية والمتاهات وقصص الرسوم</h3>
+              <p class="result-desc" id="calcLevelDesc">
+                في هذه المرحلة العمرية يركز الأطفال على التحكم الحركي بالكائنات، التعامل مع التصادمات (Collisions)، بناء شاشات النقاط، وتصميم ألغاز ومتاهات ممتعة.
+              </p>
+            </div>
+
+            <div>
+              <h4 style="font-size: 1rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">المهارات والمشاريع المكتسبة:</h4>
+              <div class="skills-pill-wrap" id="calcSkillsContainer">
+                <span class="skill-pill">ميكانيكا الألعاب والجاذبية</span>
+                <span class="skill-pill">المتغيرات والنقاط</span>
+                <span class="skill-pill">التأثيرات الصوتية التفاعلية</span>
+                <span class="skill-pill">ألعاب السباق والمطاردة</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. FAQ Section Accordion -->
+    <section class="faq-section" id="faqSection">
+      <div class="container faq-container-narrow">
+        
+        <div class="section-header">
+          <span class="section-pill">إجابات واضحة</span>
+          <h2 class="section-title">الأسئلة الأكثر تكراراً من الأولياء</h2>
+          <p class="section-description">
+            كل ما يهمكم معرفته حول طبيعة الدورة، المستلزمات، وطريقة التسجيل والتأكيد.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          
+          <div class="faq-card-item">
+            <button type="button" class="faq-question-trigger" aria-expanded="false">
+              <span>هل يحتاج طفلي إلى خبرة سابقة في استخدام الكمبيوتر؟</span>
+              <span class="faq-icon-arrow">+</span>
+            </button>
+            <div class="faq-answer-collapse">
+              <p class="faq-answer-text">
+                لا إطلاقاً! تبدأ الدورة مع الأطفال من الصفر تماماً، من كيفية الإمساك الصحيح بالفأرة واستخدام لوحة المفاتيح، وحتى إتقان تركيب الكتل البرمجية وصناعة الألعاب الكاملة.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-card-item">
+            <button type="button" class="faq-question-trigger" aria-expanded="false">
+              <span>هل يحتاج الطفل إلى إحضار لابتوب خاص به؟</span>
+              <span class="faq-icon-arrow">+</span>
+            </button>
+            <div class="faq-answer-collapse">
+              <p class="faq-answer-text">
+                قاعات مدرسة النور مجهزة بالكامل بأحدث الحواسيب والشاشات والبرمجيات اللازمة. طفلكم لا يحتاج إلى جلب أي جهاز معه.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-card-item">
+            <button type="button" class="faq-question-trigger" aria-expanded="false">
+              <span>كيف أتأكد من تثبيت مقعد طفلي في الفوج المختار؟</span>
+              <span class="faq-icon-arrow">+</span>
+            </button>
+            <div class="faq-answer-collapse">
+              <p class="faq-answer-text">
+                بمجرد إدخال البيانات في استمارة التسجيل، يضاف الطفل مباشرة لسجل الطلاب ويتم التواصل معكم عبر واتساب أو الهاتف لتأكيد الحضور وتثبيت الفوج.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10. High-Impact CTA Banner -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-box-apple">
+          <h2 class="cta-headline">امنح طفلك تجربة برمجية استثنائية</h2>
+          <p class="cta-subtext">
+            سارع بتسجيل طفلك اليوم في مدرسة النور عبر نافذة التسجيل المنبثقة بحواف Apple Vibrancy.
+          </p>
+
+          <div class="cta-action-buttons-wrap">
+            <button type="button" class="btn-cta-reg" id="ctaOpenRegModalBtn">
+              <span>+ فتح نافذة تسجيل طالب جديد (Lightbox)</span>
+              <span>🚀</span>
+            </button>
+
+            <button type="button" class="btn-cta-call" id="ctaCallBtn">
+              <span>📞 اتصل الآن: 0699 70 22 42</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-school-info">
+          <div class="footer-brand">
+            <div class="brand-icon-box" style="width: 36px; height: 36px; font-size: 1rem;">⚡</div>
+            <strong style="font-size: 1.15rem; color: var(--text-main);">مدرسة النور للغات والعلوم</strong>
+          </div>
+          <p class="footer-desc">
+            مؤسسة تعليمية رائدة تقدم برامج تدريبية وتطبيقية عالية الجودة للأطفال والشباب، لبناء جيل من المبتكرين في التكنولوجيا والعلوم.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title-mini">أزرار التواصل السريع</h4>
+          <ul class="footer-contacts-list">
+            <li>
+              <span>📞 الهاتف 1:</span>
+              <button type="button" class="footer-btn-link" id="footerCall1Btn" style="direction: ltr;">0699 70 22 42</button>
+            </li>
+            <li>
+              <span>📞 الهاتف 2:</span>
+              <button type="button" class="footer-btn-link" id="footerCall2Btn" style="direction: ltr;">0699 68 66 48</button>
+            </li>
+            <li>
+              <span>💬 واتساب:</span>
+              <button type="button" class="footer-btn-link" id="footerWhatsappBtn">محادثة واتساب مباشرة</button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title-mini">الموقع وأوقات الاستقبال</h4>
+          <ul class="footer-contacts-list">
+            <li><span>📍 المقر:</span> مدرسة النور، الجزائر</li>
+            <li><span>⏰ الاستقبال:</span> من السبت إلى الخميس: 08:30 - 18:00</li>
+            <li><span>✨ الجمعة:</span> مخصص للأفواج المسجلة</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 مدرسة النور. جميع الحقوق محفوظة.</span>
+        <span>نظام تسجيل الطلاب ودورة سكراتش الاحترافية</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       LIGHTBOX 1: STUDENT REGISTRATION LIGHTBOX (APPLE VISUAL EFFECT MATERIAL)
+       ========================================================================= -->
+  <div class="vibrancy-lightbox-overlay" id="studentRegLightbox" role="dialog" aria-modal="true" aria-labelledby="modalRegTitle">
+    <div class="vibrancy-lightbox-window">
+      
+      <!-- Close Button -->
+      <button type="button" class="lightbox-close-btn" id="closeRegLightboxBtn" aria-label="إغلاق النافذة">✕</button>
+
+      <!-- Modal Header -->
+      <div class="lightbox-header">
+        <div class="lightbox-badge-pill">
+          <span>✨ Apple Visual Effect Material (Vibrancy)</span>
+        </div>
+        <h2 class="lightbox-title" id="modalRegTitle">استمارة تسجيل طالب جديد</h2>
+        <p class="lightbox-desc">أدخل بيانات التلميذ ليتم حفظه فورياً في سجل الطلاب وتوجيه الحجز إلى واتساب الإدارة</p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="modalStudentRegForm">
+        
+        <div class="lightbox-form-grid">
+          
+          <div class="form-group-field full-span">
+            <label for="modalStudentName" class="field-label">الاسم واللقب الكامل للتلميذ *</label>
+            <div class="field-input-box">
+              <span class="field-icon">🧒</span>
+              <input type="text" id="modalStudentName" class="vibrancy-input" placeholder="مثال: مريم بلقاسم" required>
+            </div>
+          </div>
+
+          <div class="form-group-field">
+            <label class="field-label">الجنس *</label>
+            <div class="button-toggle-group" id="modalGenderToggleGroup">
+              <button type="button" class="toggle-choice-btn active" data-gender="boy">ولد 👦</button>
+              <button type="button" class="toggle-choice-btn" data-gender="girl">بنت 👧</button>
+            </div>
+          </div>
+
+          <div class="form-group-field">
+            <label for="modalStudentAge" class="field-label">السن والفوج الدراسي *</label>
+            <div class="field-input-box">
+              <span class="field-icon">🎂</span>
+              <select id="modalStudentAge" class="vibrancy-select" required>
+                <option value="" disabled selected>اختر السن</option>
+                <option value="7">7 سنوات (فوج المبرمج الصغير)</option>
+                <option value="8">8 سنوات (فوج المبرمج الصغير)</option>
+                <option value="9">9 سنوات (فوج المستكشف المغامر)</option>
+                <option value="10">10 سنوات (فوج المستكشف المغامر)</option>
+                <option value="11">11 سنة (فوج المهندس المبتكر)</option>
+                <option value="12">12 سنة (فوج المهندس المبتكر)</option>
+                <option value="13">13 سنة (فوج النخبة المتقدمة)</option>
+                <option value="14">14 سنة (فوج النخبة المتقدمة)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group-field">
+            <label for="modalParentPhone" class="field-label">رقم هاتف الولي (واتساب) *</label>
+            <div class="field-input-box">
+              <span class="field-icon">📱</span>
+              <input type="tel" id="modalParentPhone" class="vibrancy-input" placeholder="06XXXXXXXX أو 07XXXXXXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group-field">
+            <label for="modalSessionTiming" class="field-label">الفترة والتوقيت المفضل *</label>
+            <div class="field-input-box">
+              <span class="field-icon">🕒</span>
+              <select id="modalSessionTiming" class="vibrancy-select">
+                <option value="عطلة الجمعة (صباحاً: 09:00 - 11:00)">عطلة الجمعة (صباحاً: 09:00 - 11:00)</option>
+                <option value="عطلة الجمعة (مساءً: 14:30 - 16:30)">عطلة الجمعة (مساءً: 14:30 - 16:30)</option>
+                <option value="عطلة السبت (صباحاً: 09:00 - 11:00)">عطلة السبت (صباحاً: 09:00 - 11:00)</option>
+                <option value="عطلة السبت (مساءً: 14:30 - 16:30)">عطلة السبت (مساءً: 14:30 - 16:30)</option>
+                <option value="وسط الأسبوع (مسائي: 17:00 - 19:00)">وسط الأسبوع (مسائي: 17:00 - 19:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group-field full-span">
+            <label for="modalStudentNotes" class="field-label">ملاحظات إضافية أو خبرة سابقة مع الحاسوب</label>
+            <div class="field-input-box">
+              <span class="field-icon">📝</span>
+              <input type="text" id="modalStudentNotes" class="vibrancy-input" placeholder="مثال: مبتدئ تماماً، يحب ألعاب الروبوتات...">
+            </div>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-lightbox-submit" id="modalSubmitBtn">
+          <span>حفظ بيانات التلميذ وتأكيد الحجز فورياً</span>
+          <span>🚀</span>
+        </button>
+
+      </form>
+
+      <!-- Success Screen in Lightbox -->
+      <div class="lightbox-success-view" id="modalSuccessView">
+        <div class="success-vibrancy-icon">✓</div>
+        <h3 style="font-size: 1.5rem; font-weight: 900; color: var(--text-main); margin-bottom: 8px;">
+          تم تسجيل التلميذ بنجاح!
+        </h3>
+        <p style="color: var(--text-body); font-size: 1rem; margin-bottom: 20px;">
+          تمت إضافة التلميذ إلى سجل الطلاب وظهوره في شريط التمرير (Scroll View)، وجاري توجيهك إلى واتساب مدرسة النور لتأكيد الحضور.
+        </p>
+        <button type="button" class="btn-lightbox-submit" id="btnContinueWhatsappSuccess">
+          <span>فتح محادثة واتساب الآن</span>
+          <span>💬</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       LIGHTBOX 2: STUDENT DETAILS INFORMATION CARD (VIBRANCY MATERIAL)
+       ========================================================================= -->
+  <div class="vibrancy-lightbox-overlay" id="studentDetailsLightbox" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="vibrancy-lightbox-window">
+      
+      <button type="button" class="lightbox-close-btn" id="closeDetailsLightboxBtn" aria-label="إغلاق">✕</button>
+
+      <div class="student-details-card-view">
+        
+        <div class="student-card-profile-header">
+          <div class="profile-avatar-large" id="detailsAvatarBox">👦</div>
+          <div class="profile-info-heading">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h2 class="lightbox-title" id="detailsStudentName">اسم التلميذ</h2>
+              <span class="student-status-badge status-confirmed" id="detailsStatusBadge">مؤكد</span>
+            </div>
+            <span class="student-batch-pill" id="detailsBatchPill">فوج المستكشف المغامر</span>
+          </div>
+        </div>
+
+        <!-- Student Specs Grid -->
+        <div class="details-grid-specs">
+          <div class="spec-cell">
+            <span class="spec-label">السن والمرحلة:</span>
+            <strong class="spec-value" id="detailsAgeValue">9 سنوات</strong>
+          </div>
+
+          <div class="spec-cell">
+            <span class="spec-label">الجنس:</span>
+            <strong class="spec-value" id="detailsGenderValue">ذكر</strong>
+          </div>
+
+          <div class="spec-cell">
+            <span class="spec-label">التوقيت والفترة:</span>
+            <strong class="spec-value" id="detailsTimingValue">عطلة الجمعة (صباحاً)</strong>
+          </div>
+
+          <div class="spec-cell">
+            <span class="spec-label">رقم هاتف الولي:</span>
+            <strong class="spec-value" id="detailsPhoneValue" style="direction: ltr; text-align: right;">0699 70 22 42</strong>
+          </div>
+
+          <div class="spec-cell" style="grid-column: span 2;">
+            <span class="spec-label">تاريخ التسجيل:</span>
+            <strong class="spec-value" id="detailsDateValue">22 أكتوبر 2026</strong>
+          </div>
+
+          <div class="spec-cell" style="grid-column: span 2;">
+            <span class="spec-label">ملاحظات ومهارات أولية:</span>
+            <strong class="spec-value" id="detailsNotesValue">لا توجد ملاحظات إضافية</strong>
+          </div>
+        </div>
+
+        <!-- Attendance & History Information (User Rule Related) -->
+        <div class="spec-cell" style="background: var(--primary-light); border-color: rgba(255, 94, 43, 0.2);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span class="spec-label" style="color: var(--primary); font-weight: 800;">سجل الحضور والمشاريع:</span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">حالة نشطة ✨</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-body); line-height: 1.6;">
+            هذا التلميذ مرتبط بنظام المتابعة الفردية بمدرسة النور. عند بدء الحصص وتأكيد الحضور، تظهر تقارير الحضور والمشاريع المنجزة هنا مباشرة.
+          </p>
+        </div>
+
+        <!-- Details Action Buttons -->
+        <div class="details-actions-row">
+          <button type="button" class="btn-hub-submit" id="btnDetailsWhatsappContact" style="flex: 1;">
+            <span>مراسلة الولي عبر واتساب</span>
+            <span>💬</span>
+          </button>
+          <button type="button" class="btn-card-details" id="btnDetailsCloseCard" style="height: 52px; padding: 0 20px;">
+            <span>إغلاق البطاقة</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Action Button -->
+  <aside class="floating-contact-widget" aria-label="محادثة واتساب">
+    <button type="button" class="float-whatsapp-btn" id="floatingWhatsappBtn" title="محادثة واتساب سريعة">
+      💬
+    </button>
+  </aside>
+
+  <!-- Custom JavaScript Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
